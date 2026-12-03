@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Millennium Lights | Backstreet Boys fan world map</title>
+<meta name="description" content="Millennium Lights is taking a short break. Your lightstick is safe and will be shining again in a few hours.">
+<meta name="theme-color" content="#0B0E1C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap">
+<style>
+  :root { --blue: #62BCFF; --ink: #F0F3FA; --soft: rgba(213, 227, 248, .72); --bg: #0B0E1C; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; }
+  body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; overflow: hidden;
+    background: radial-gradient(ellipse 70% 55% at 50% 46%, #16213C 0%, #0E1428 55%, var(--bg) 100%); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main { position: relative; text-align: center; padding: 32px 24px calc(32px + env(safe-area-inset-bottom)); max-width: 560px; }
+  .kicker { letter-spacing: .42em; font-size: 12px; font-weight: 400; color: var(--soft); margin: 0 0 10px; padding-left: .42em; }
+  h1 { font-weight: 300; font-size: clamp(34px, 8vw, 58px); letter-spacing: .02em; margin: 0; line-height: 1.05; }
+  .stage { position: relative; width: 240px; height: 230px; margin: 18px auto 14px; }
+  .halo { position: absolute; left: 50%; top: 46%; width: 210px; height: 210px; transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(98, 188, 255, .32) 0%, rgba(98, 188, 255, .12) 38%, rgba(98, 188, 255, 0) 70%); animation: halo 3.6s ease-in-out infinite; }
+  #sparks { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stick { position: absolute; left: 50%; top: 50%; width: 30px; height: 150px; transform: translate(-50%, -50%) rotate(-8deg); animation: sway 7s ease-in-out infinite; }
+  .stick .glow { position: absolute; left: 50%; top: 0; width: 22px; height: 98px; transform: translateX(-50%); border-radius: 11px;
+    background: linear-gradient(90deg, #BFE3FF 0%, #FFFFFF 38%, #F2F9FF 60%, #A9D8FF 100%);
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, .7), 0 0 26px 8px rgba(98, 188, 255, .8), 0 0 70px 26px rgba(98, 188, 255, .35);
+    animation: breathe 3.6s ease-in-out infinite; }
+  .stick .ring { position: absolute; left: 50%; top: 98px; width: 26px; height: 7px; transform: translateX(-50%); border-radius: 2px; background: linear-gradient(#EEF3FA, #B8C4D6); }
+  .stick .grip { position: absolute; left: 50%; bottom: 0; width: 17px; height: 46px; transform: translateX(-50%); border-radius: 3px 3px 7px 7px;
+    background: repeating-linear-gradient(#DCE3EE 0 3px, #AEB9CA 3px 6px); }
+  @keyframes breathe { 0%, 100% { opacity: .82; filter: brightness(.95); } 50% { opacity: 1; filter: brightness(1.08); } }
+  @keyframes halo { 0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(.94); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } }
+  @keyframes sway { 0%, 100% { transform: translate(-50%, -50%) rotate(-8deg); } 50% { transform: translate(-50%, -52%) rotate(-4deg); } }
+  h2 { font-weight: 400; font-size: clamp(19px, 4.4vw, 24px); margin: 0 0 12px; }
+  p { color: var(--soft); font-size: 16px; line-height: 1.55; margin: 0 0 10px; }
+  .langs { margin-top: 18px; font-size: 14px; }
+  .tag { margin-top: 30px; color: var(--ink); font-size: 17px; }
+  .social { display: flex; gap: 18px; justify-content: center; margin-top: 22px; }
+  .social a { color: var(--soft); text-decoration: none; font-size: 14px; border: 1px solid rgba(98, 188, 255, .3); border-radius: 999px; padding: 8px 16px; }
+  .social a:hover, .social a:focus-visible { color: var(--ink); border-color: rgba(98, 188, 255, .7); }
+  .foot { margin-top: 34px; font-size: 12px; color: rgba(213, 227, 248, .45); }
+  @media (prefers-reduced-motion: reduce) { .stick, .stick .glow, .halo { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">BACKSTREET BOYS</p>
+  <h1>MILLENNIUM LIGHTS</h1>
+  <div class="stage" aria-hidden="true"><div class="halo"></div><canvas id="sparks"></canvas><div class="stick"><div class="glow"></div><div class="ring"></div><div class="grip"></div></div></div>
+  <h2>We're taking a short break</h2>
+  <p>So many of you lit your lightsticks that the map needs a little more power. We'll be back in a few hours.</p>
+  <p>Every lightstick is safe and will be shining again in its place.</p>
+  <p class="langs"><span style="white-space:nowrap">Volvemos en unas horas</span> · <span style="white-space:nowrap">Voltamos em algumas horas</span></p>
+  <p class="tag">Larger than life. Brighter together.</p>
+  <nav class="social" aria-label="Follow Millennium Lights">
+    <a href="https://www.instagram.com/millenniumlights" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/bsbmillenniumlights" rel="noopener">Facebook</a>
+    <a href="https://www.tiktok.com/@millenniumlights" rel="noopener">TikTok</a>
+  </nav>
+  <p class="foot">A worldwide fan celebration of the Backstreet Boys.</p>
+</main>
+<script>
+  // a few delicate sparkles drifting up around the light stick
+  (() => {
+    const c = document.getElementById('sparks'), g = c.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const d = Math.min(2, devicePixelRatio || 1), W = 240, H = 230;
+    c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    const make = (fresh) => { const a = Math.random() * Math.PI * 2, r = 34 + Math.random() * 62;
+      return { x: W / 2 + Math.cos(a) * r, y: H / 2 + Math.sin(a) * r * 1.05 + (fresh ? 30 : 0), vy: 4 + Math.random() * 7, vx: (Math.random() - .5) * 3,
+        size: .8 + Math.random() * 1.8, age: fresh ? 0 : Math.random() * 4, life: 3 + Math.random() * 2.5, white: Math.random() < .45, ph: Math.random() * 6.3 }; };
+    const sparks = Array.from({ length: 14 }, () => make(false));
+    const star = (x, y, r) => { g.beginPath(); g.moveTo(x, y - r * 2.4); g.lineTo(x + r * .45, y - r * .45); g.lineTo(x + r * 2.4, y); g.lineTo(x + r * .45, y + r * .45);
+      g.lineTo(x, y + r * 2.4); g.lineTo(x - r * .45, y + r * .45); g.lineTo(x - r * 2.4, y); g.lineTo(x - r * .45, y - r * .45); g.closePath(); g.fill(); };
+    let last = performance.now();
+    const draw = (t) => {
+      const dt = Math.min(.05, (t - last) / 1000); last = t;
+      g.clearRect(0, 0, W, H);
+      for (let i = 0; i < sparks.length; i++) {
+        const s = sparks[i];
+        if (!still) { s.age += dt; s.y -= s.vy * dt; s.x += s.vx * dt; }
+        if (s.age > s.life) { sparks[i] = make(true); continue; }
+        const k = Math.sin(Math.PI * Math.min(1, s.age / s.life)), tw = .55 + .45 * Math.sin(t / 1000 * 3 + s.ph);
+        g.globalAlpha = still ? .6 : k * tw; g.fillStyle = s.white ? '#FFFFFF' : '#62BCFF'; g.shadowColor = '#62BCFF'; g.shadowBlur = 8;
+        s.size > 2 ? star(s.x, s.y, s.size * .7) : (g.beginPath(), g.arc(s.x, s.y, s.size, 0, 7), g.fill());
+      }
+      if (!still) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
